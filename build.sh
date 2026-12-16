@@ -25,7 +25,7 @@ if [[ ! -e "$keys/key.p12" && ! -e "$keys/key.pass" ]]; then
     openssl rand -hex 32 > "$keys/key.pass"
     keytool -genkeypair -alias hyperpush -keyalg RSA -keysize 3072 -validity 10000 -keystore "$keys/key.p12" -storepass:file "$keys/key.pass" -dname "CN=HyperPush"
 fi
-apk=out/HyperPush-0.1.0.apk
+apk=out/HyperPush-0.2.0.apk
 apksigner sign --ks "$keys/key.p12" --ks-pass file:"$keys/key.pass" --out "$apk" "$out/aligned.apk"
 apksigner verify --verbose --print-certs "$apk"
 zipalign -c -P 16 4 "$apk"

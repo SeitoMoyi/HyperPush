@@ -51,7 +51,7 @@ final class Network {
             XposedBridge.hookMethod(notify,new XC_MethodHook() {
                 final AtomicBoolean logged = new AtomicBoolean();
                 @Override protected void beforeHookedMethod(MethodHookParam param) {
-                    if (adjust(param.args) && logged.compareAndSet(false,true))
+                    if (Options.on("network") && adjust(param.args) && logged.compareAndSet(false,true))
                         XposedBridge.log(TAG + "first network limit request changed to unrestricted");
                 }
             });

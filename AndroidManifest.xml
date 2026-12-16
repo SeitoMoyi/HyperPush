@@ -1,6 +1,6 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="io.github.seitomoyi.hyperpush" android:versionCode="1" android:versionName="0.1.0">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="io.github.seitomoyi.hyperpush" android:versionCode="2" android:versionName="0.2.0">
  <uses-sdk android:minSdkVersion="37" android:targetSdkVersion="37"/>
- <queries><package android:name="com.tencent.mm"/></queries>
+ <queries><intent><action android:name="com.google.android.c2dm.intent.RECEIVE"/></intent><package android:name="com.tencent.mm"/></queries>
  <application android:label="HyperPush" android:allowBackup="false" android:theme="@android:style/Theme.Material.Light.NoActionBar" android:icon="@drawable/icon">
   <meta-data android:name="xposedmodule" android:value="true"/>
   <meta-data android:name="xposeddescription" android:value="HyperOS 4 · Google push delivery and local diagnostics"/>

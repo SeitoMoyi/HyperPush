@@ -73,7 +73,7 @@ public final class Entry implements IXposedHookLoadPackage {
             try {
                 Object arg = p.args[slot];
                 if (kind==3) {
-                    if (Policy.GMS.equals(arg)) p.setResult(true);
+                    if (Policy.GMS.equals(arg) && Options.on("freeze")) p.setResult(true);
                     return;
                 }
                 if (kind==0) {
@@ -81,6 +81,7 @@ public final class Entry implements IXposedHookLoadPackage {
                     String pkg = target(intent);
                     if (pkg==null || !verified(intent,pkg,Binder.getCallingUid())) return;
                     if (!Integer.valueOf(0).equals(p.args[p.args.length-1])) return;
+                    if (!Options.wakes(pkg)) return;
                     intent.setFlags(Policy.flags(intent.getFlags()));
                     log("incoming " + pkg);
                     return;
@@ -90,6 +91,7 @@ public final class Entry implements IXposedHookLoadPackage {
                 if (pkg==null || !Policy.GMS.equals(XposedHelpers.getObjectField(arg,"callerPackage"))
                     || !verified(i,pkg,XposedHelpers.getIntField(arg,"callingUid"))
                     || XposedHelpers.getIntField(arg,"userId")!=0) return;
+                if (!Options.wakes(pkg)) return;
                 if (kind==1) {
                     ResolveInfo ri = (ResolveInfo)p.args[2];
                     if (ri==null || ri.activityInfo==null || !pkg.equals(ri.activityInfo.packageName)) return;
